@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: esportlix
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: APIFOOTBALL_KEY
+        sync: false
+      - key: SPORTSRC_KEY
+        sync: false
