@@ -37,6 +37,7 @@ async function getJson(url, headers, ttl, tag) {
   fly.set(url, p);
   try { return await p; } finally { fly.delete(url); }
 }
+
 // API-Football returns HTTP 200 with {error:404,message:"..."} when there is no data
 async function af(params, ttl = 15000) {
   const u = new URL(AF);
@@ -50,6 +51,7 @@ async function af(params, ttl = 15000) {
   }
   return j;
 }
+
 const ss = (params, ttl = 30000) => {
   const u = new URL(SS);
   for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
@@ -61,6 +63,7 @@ app.use('/api', (req, res, next) => { // 90 req/min per IP
   if (a.length >= 90) return res.status(429).json({ error: 'Too many requests, slow down' });
   a.push(now); hits.set(k, a); next();
 });
+
 const day = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? d : new Date().toLocaleDateString('en-CA', { timeZone: TZ });
 const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 const SAFE = /^[\w\-: ]{1,60}$/;
@@ -85,6 +88,7 @@ const flat = j => (j?.data || []).flatMap(g => (g.matches || []).map(m => ({
   hs: m.score?.current?.home, as: m.score?.current?.away,
   league: g.league?.name, country: g.league?.country, leagueLogo: g.league?.logo, locked: !!g.league?.locked,
 }))).filter(m => m.id && m.hasStream);
+
 const ALIAS = [[/\bman(chester)? (utd|united)\b/g, 'manchester united'], [/\bman(chester)? city\b/g, 'manchester city'], [/\bspurs\b/g, 'tottenham'], [/\bwolves\b/g, 'wolverhampton'], [/\binter(nazionale)?\b/g, 'inter']];
 const norm = s => ALIAS.reduce((x, [r, to]) => x.replace(r, to), String(s || '').toLowerCase()).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b(fc|cf|afc|sc|ac|fk|sk|club|the|de|cd|ud)\b/g, '').replace(/[^a-z0-9]/g, '');
 const same = (a, b) => { a = norm(a); b = norm(b); return !!a && !!b && (a === b || (Math.min(a.length, b.length) >= 5 && (a.includes(b) || b.includes(a)))); };
@@ -115,25 +119,72 @@ app.get('/api/scoreboard', async (req, res) => {
   if (Date.parse(to) - Date.parse(from) > 2 * 864e5) return res.status(400).json({ error: 'Max 3 days' });
   const p = { action: 'get_events', from, to };
   if (req.query.live === '1') p.match_live = '1';
-  const dates = []; for (let d = addDays(from, -1); d <= to; d = addDays(d, 1)) dates.push(d); // SportSRC dates are probably UTC
-  const [ev, ...st] = await Promise.allSettled([af(p), ...dates.map(d => ss({ type: 'matches', sport: 'football', date: d }, 60000))]);
-  if (ev.status === 'rejected') return res.status(502).json({ error: ev.reason.message });
+  const dates = [];
+  for (let d = addDays(from, -1); d <= to; d = addDays(d, 1)) dates.push(d); // SportSRC dates are probably UTC
+
+  const [ev, ...st] = await Promise.allSettled([
+    af(p),
+    ...dates.map(d => ss({ type: 'matches', sport: 'football', date: d }, 60000))
+  ]);
+
   const streams = st.filter(s => s.status === 'fulfilled').flatMap(s => flat(s.value));
   const failed = st.find(s => s.status === 'rejected');
-  const events = Array.isArray(ev.value) ? ev.value : [];
+  const events = ev.status === 'fulfilled' && Array.isArray(ev.value) ? ev.value : [];
+
+  // 1. Kama API-Football ina data, ziunganishe na SportSRC kama kawaida
+  if (events.length > 0) {
+    return res.json({
+      streamApiError: failed ? failed.reason.message : null,
+      matches: events.map(e => {
+        const ts = epoch(e.match_date, e.match_time);
+        const s = streams.find(s => same(s.home, e.match_hometeam_name) && same(s.away, e.match_awayteam_name) && Math.abs(s.ts - ts) <= 3 * 3600);
+        return {
+          id: e.match_id, date: e.match_date, time: e.match_time, status: e.match_status, live: e.match_live === '1',
+          home: e.match_hometeam_name, away: e.match_awayteam_name, hid: e.match_hometeam_id, aid: e.match_awayteam_id,
+          hs: e.match_hometeam_score, as: e.match_awayteam_score, hb: e.team_home_badge, ab: e.team_away_badge,
+          league: e.league_name, leagueId: e.league_id, country: e.country_name, stadium: e.match_stadium,
+          streamId: s ? s.id : null, streamLocked: s ? s.locked : false,
+        };
+      }),
+    });
+  }
+
+  // 2. FALLBACK: Kama API-Football imerudisha 0 (au imefeli), tumia mechi za SportSRC moja kwa moja
+  const uniqueStreams = [...new Map(streams.map(s => [s.id, s])).values()];
+  const mappedStreams = uniqueStreams
+    .map(s => {
+      const dt = new Date((s.ts || 0) * 1000);
+      const mDate = dt.toLocaleDateString('en-CA', { timeZone: TZ });
+      const mTime = dt.toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+      const isLive = s.status === 'inprogress';
+      const isFinished = s.status === 'finished';
+      return {
+        id: 'ss_' + s.id,
+        date: mDate,
+        time: mTime,
+        status: isLive ? (s.statusText || 'LIVE') : isFinished ? 'Finished' : mTime,
+        live: isLive,
+        home: s.home,
+        away: s.away,
+        hid: '',
+        aid: '',
+        hs: s.hs ?? '',
+        as: s.as ?? '',
+        hb: s.hb || '',
+        ab: s.ab || '',
+        league: s.league || 'Football',
+        leagueId: '',
+        country: s.country || 'World',
+        stadium: '',
+        streamId: s.id,
+        streamLocked: s.locked,
+      };
+    })
+    .filter(m => m.date >= from && m.date <= to && (req.query.live !== '1' || m.live));
+
   res.json({
     streamApiError: failed ? failed.reason.message : null,
-    matches: events.map(e => {
-      const ts = epoch(e.match_date, e.match_time);
-      const s = streams.find(s => same(s.home, e.match_hometeam_name) && same(s.away, e.match_awayteam_name) && Math.abs(s.ts - ts) <= 3 * 3600);
-      return {
-        id: e.match_id, date: e.match_date, time: e.match_time, status: e.match_status, live: e.match_live === '1',
-        home: e.match_hometeam_name, away: e.match_awayteam_name, hid: e.match_hometeam_id, aid: e.match_awayteam_id,
-        hs: e.match_hometeam_score, as: e.match_awayteam_score, hb: e.team_home_badge, ab: e.team_away_badge,
-        league: e.league_name, leagueId: e.league_id, country: e.country_name, stadium: e.match_stadium,
-        streamId: s ? s.id : null, streamLocked: s ? s.locked : false,
-      };
-    }),
+    matches: mappedStreams,
   });
 });
 
@@ -150,6 +201,7 @@ app.get('/api/status', async (_q, res) => {
   ]);
   res.json({ tests: out, af: diag.af, ss: diag.ss, keys: { apiFootball: !!process.env.APIFOOTBALL_KEY, sportSrc: !!process.env.SPORTSRC_KEY } });
 });
+
 app.use(app.static('public'));
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
