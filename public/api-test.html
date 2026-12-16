@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ESPORTLIX – Connection Test</title>
+<style>body{margin:0;background:#06080c;color:#eef2f6;font:16px/1.45 system-ui,sans-serif;padding:16px;max-width:760px;margin:auto}h1{color:#39ff88}h2{font-size:16px;margin-top:24px}.c{background:#111821;border:1px solid #243040;border-radius:14px;padding:12px;margin:8px 0}.ok{color:#39ff88}.bad{color:#ff3b4e}.m{color:#8793a3;font-size:13px}button,a.b{background:#39ff88;color:#000;border:0;border-radius:10px;padding:10px 16px;font-weight:800;font-size:15px;text-decoration:none;display:inline-block;cursor:pointer}</style></head><body>
+<h1>ESPORTLIX connection test</h1><p class="m">This page checks that your keys are set and that both services answer. Keys are never shown.</p>
+<button id="run">Run all tests</button> <a class="b" href="/">← Back to app</a>
+<h2>1. Server and keys</h2><div id="a" class="c">Waiting…</div>
+<h2>2. API-Football (scores)</h2><div id="b" class="c">Waiting…</div>
+<h2>3. SportSRC (streams)</h2><div id="d" class="c">Waiting…</div>
+<h2>4. Stream link test</h2><div id="e" class="c">Waiting…</div>
+<h2>5. This device</h2><div id="f" class="c">Waiting…</div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hint=e=>/401|invalid|missing key/i.test(e)?'The key is wrong or empty. Re-paste it in Render → Environment, then redeploy.':/403|plan/i.test(e)?'Your plan does not include this feature (see TROUBLESHOOTING.md).':/429|rate/i.test(e)?'Daily or per-minute limit reached. Wait, or raise the auto-refresh interval.':/timeout|abort|fetch/i.test(e)?'The service did not answer in time. Try again in a minute.':'See TROUBLESHOOTING.md.';
+const row=(t)=>`<div>${t.ok?'<span class=ok>✔ PASS</span>':'<span class=bad>✘ FAIL</span>'} <b>${esc(t.name)}</b> <span class=m>${t.ms??''}ms</span><br>${t.ok?`<span class=m>Result: ${esc(t.count)}</span>`:`<span class=bad>${esc(t.error)}</span><br><span class=m>→ ${esc(hint(t.error))}</span>`}</div>`;
+async function run(){
+ for(const i of'abdef')$('#'+i).textContent='Running…';
+ try{const s=await (await fetch('/api/status')).json();
+  $('#a').innerHTML=`<div>${s.keys.apiFootball?'<span class=ok>✔</span>':'<span class=bad>✘</span>'} APIFOOTBALL_KEY ${s.keys.apiFootball?'is set':'is MISSING'}</div><div>${s.keys.sportSrc?'<span class=ok>✔</span>':'<span class=bad>✘</span>'} SPORTSRC_KEY ${s.keys.sportSrc?'is set':'is MISSING'}</div>`;
+  const pick=p=>Object.entries(s.tests).filter(([k])=>k.startsWith(p)).map(([k,t])=>row({...t,name:k.split('.')[1]})).join('');
+  $('#b').innerHTML=pick('apiFootball.');$('#d').innerHTML=pick('sportSrc.');
+  const live=s.tests['sportSrc.liveStreams']?.count;if(s.tests['apiFootball.eventsToday']?.ok&&+s.tests['apiFootball.eventsToday'].count===0)$('#b').innerHTML+='<p class=m>0 matches today can be normal for your plan or a quiet day.</p>';
+ }catch(e){$('#a').innerHTML=`<span class=bad>✘ Cannot reach the ESPORTLIX server: ${esc(e.message)}</span>`;$('#b').textContent=$('#d').textContent='–'}
+ try{let d=await (await fetch('/api/stream/matches?status=inprogress')).json();if(d.error)throw new Error(d.error);let m=d.matches[0],src='live now';
+  if(!m){d=await (await fetch('/api/stream/matches?date='+new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Dar_es_Salaam'}))).json();m=d.matches?.[0];src='today'}
+  if(!m)$('#e').innerHTML='<span class=m>No playable stream matches found (live or today). Try again when matches are on.</span>';
+  else{const t0=Date.now(),r=await (await fetch('/api/stream/detail?id='+encodeURIComponent(m.id))).json();if(r.error)throw new Error(r.error);
+   $('#e').innerHTML=r.sources.length?`<span class=ok>✔ PASS</span> ${esc(m.home)} vs ${esc(m.away)} (${src}) returned ${r.sources.length} playable source(s) in ${Date.now()-t0}ms.<br><span class=m>This proves SportSRC gives links. Open the match in the app to confirm video plays.</span>`:`<span class=bad>✘</span> ${esc(m.home)} vs ${esc(m.away)}: ${r.locked?'league is locked on your SportSRC plan (no play link).':'no sources yet.'}`}
+ }catch(e){$('#e').innerHTML=`<span class=bad>✘ ${esc(e.message)}</span><br><span class=m>→ ${esc(hint(e.message))}</span>`}
+ const ios=/iPhone|iPad/.test(navigator.userAgent),st=matchMedia('(display-mode: standalone)').matches;
+ $('#f').innerHTML=`<div>Notifications: ${'Notification' in window?'<span class=ok>supported</span>':'<span class=bad>not available here</span>'}${ios&&!st?' <span class=m>(on iPhone: Share → Add to Home Screen, then open from the icon)</span>':''}</div><div>Fullscreen: ${document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen?'supported':'use the player’s own button'}</div><div class=m>${esc(navigator.userAgent)}</div>`}
+$('#run').onclick=run;run();
+</script></body></html>
