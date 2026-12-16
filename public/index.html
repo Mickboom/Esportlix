@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ESPORTLIX – Live Football Scores & Streams</title>
+<meta name="description" content="ESPORTLIX: live football scores, fixtures, results, standings and stream availability.">
+<meta name="theme-color" content="#06080c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ESPORTLIX"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><meta property="og:title" content="ESPORTLIX"><meta property="og:site_name" content="ESPORTLIX">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2306080c'/><path d='M9 8h14v4H14v3h8v4h-8v3h9v4H9z' fill='%2339ff88'/></svg>">
+<style>
+:root{--bg:#06080c;--bg2:#0d1219;--card:rgba(255,255,255,.055);--bd:rgba(255,255,255,.09);--g:#39ff88;--r:#ff3b4e;--t:#eef2f6;--m:#8793a3}
+:root[data-theme=light]{--bg:#f2f5f9;--bg2:#fff;--card:#fff;--bd:#dce2ea;--t:#10151c;--m:#5b6573;--g:#0a9e4a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{-webkit-text-size-adjust:100%;margin:0;background:radial-gradient(900px 400px at 85% -10%,rgba(57,255,136,.12),transparent),var(--bg);color:var(--t);font:15px/1.4 system-ui,-apple-system,sans-serif;padding-bottom:82px;min-height:100vh}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:10px 14px calc(10px);padding-top:calc(10px + env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;letter-spacing:.5px}.logo b{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--g);color:#000;box-shadow:0 0 18px rgba(57,255,136,.5)}.logo i{font-style:normal;color:var(--g)}
+header input{font-size:16px;flex:1;min-width:0;padding:10px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--t);font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;padding:8px 0 7px;font-size:10px;color:var(--m);text-decoration:none;font-weight:600;transition:.2s}nav a span{display:block;font-size:18px}nav a.on{color:var(--g)}nav a.on span{transform:translateY(-2px) scale(1.12)}
+main{max-width:920px;margin:0 auto;padding:12px}footer{text-align:center;color:var(--m);font-size:11px;padding:20px}
+@media(min-width:900px){body{padding:0 0 0 170px}nav{top:0;right:auto;width:170px;flex-direction:column;border-top:0;border-right:1px solid var(--bd);padding:80px 10px}nav a{flex:0;text-align:left;font-size:14px;padding:11px 14px;border-radius:12px}nav a span{display:inline;margin-right:8px;font-size:15px}nav a.on{background:var(--card)}header{padding-left:184px;margin-left:-170px;width:calc(100% + 170px)}.logo{position:fixed;left:16px}}
+.hero{padding:18px;border-radius:18px;background:linear-gradient(135deg,rgba(57,255,136,.18),rgba(255,59,78,.1));border:1px solid var(--bd);margin-bottom:6px}.hero h1{margin:0;font-size:26px}.hero p{margin:4px 0 0;color:var(--m)}
+h2{font-size:15px;margin:20px 4px 8px;text-transform:uppercase;letter-spacing:.8px;color:var(--m)}.lg{display:flex;gap:8px;align-items:center;color:var(--m);font-size:12px;margin:14px 4px 6px;text-transform:uppercase}.lg img{width:16px;height:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:13px;margin-bottom:9px;backdrop-filter:blur(10px);cursor:pointer;animation:in .35s both;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-2px);border-color:var(--g)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.row{display:flex;align-items:center;gap:8px}.team{flex:1;display:flex;align-items:center;gap:9px;min-width:0;font-weight:600}.team.r{flex-direction:row-reverse;text-align:right}
+.team img{width:30px;height:30px;object-fit:contain}.team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc{font-weight:800;font-size:20px;min-width:62px;text-align:center}.meta{display:flex;justify-content:space-between;color:var(--m);font-size:12px;margin-top:9px;align-items:center;gap:6px}
+.live{color:var(--r);font-weight:800}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--r);margin-right:5px;animation:p 1.2s infinite;box-shadow:0 0 8px var(--r)}@keyframes p{50%{opacity:.25}}
+.btn{background:var(--g);color:#000;border:0;border-radius:10px;padding:7px 13px;font-weight:800;cursor:pointer;font-size:12px;box-shadow:0 0 14px rgba(57,255,136,.25)}.btn.o{background:transparent;color:var(--t);border:1px solid var(--bd);box-shadow:none}.chip.on{background:var(--g);color:#000}
+.no{color:var(--m);font-size:11px}.msg{color:var(--m);text-align:center;padding:30px 10px}
+.fb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.fb select,.fb input{font-size:16px;padding:9px;border-radius:10px;border:1px solid var(--bd);background:var(--bg2);color:var(--t);min-width:0;width:100%}@media(min-width:700px){.fb{grid-template-columns:repeat(4,1fr)}}
+.chips{display:flex;gap:6px;overflow:auto;padding:4px 0}.chips button{white-space:nowrap}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:20;display:none;overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 10px 20px}
+#modal .in{max-width:920px;margin:auto;background:var(--bg);border:1px solid var(--bd);border-radius:18px;padding:14px;animation:in .3s}
+.frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.frame .ld{position:absolute;inset:0;display:grid;place-items:center;color:#fff;pointer-events:none}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;text-align:center;border-bottom:1px solid var(--bd)}td:nth-child(2),th:nth-child(2){text-align:left}
+.tl{display:grid;grid-template-columns:1fr 44px 1fr;gap:4px 6px;font-size:13px;align-items:center}.tl .t{text-align:center;color:var(--m);font-weight:700}.tl .rr{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px}.two div div{padding:3px 0;border-bottom:1px solid var(--bd)}
+.sk{height:74px;border-radius:16px;margin-bottom:9px;background:linear-gradient(90deg,var(--card),rgba(255,255,255,.1),var(--card));background-size:200%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200%}}
+</style></head><body>
+<header><div class="logo"><b>E</b>SPORT<i>LIX</i></div><input id="q" placeholder="Search teams, leagues, countries…"></header>
+<main id="v"></main><footer>© ESPORTLIX · Scores by API-Football · Stream listings by SportSRC</footer>
+<nav id="nav"></nav><div id="modal"><div class="in" id="mi"></div></div>
+<script>
+const TZ='Africa/Dar_es_Salaam',$=s=>document.querySelector(s),v=$('#v');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=u=>/^https?:\/\//.test(u||'')?`<img loading=lazy src="${esc(u)}" alt="" onerror="this.style.visibility='hidden'">`:'<img alt="" style="visibility:hidden">';
+const S=Object.assign({theme:'dark',refresh:30,saver:false,notify:false,ng:true,nk:true,nf:true},JSON.parse(localStorage.getItem('esx')||'{}'));
+const save=()=>localStorage.setItem('esx',JSON.stringify(S));document.documentElement.dataset.theme=S.theme;
+const today=(o=0)=>new Date(Date.now()+o*864e5).toLocaleDateString('en-CA',{timeZone:TZ});
+const api=async u=>{const r=await fetch(u);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Request failed ('+r.status+')');return j};
+const PAGES=[['home','🏠','Home'],['live','🔴','Live'],['tv','📺','Live TV'],['fixtures','📅','Fixtures'],['results','✅','Results'],['leagues','🏆','Leagues'],['settings','⚙️','Settings']];
+$('#nav').innerHTML=PAGES.map(p=>`<a href="#${p[0]}" data-p="${p[0]}"><span>${p[1]}</span>${p[2]}</a>`).join('');
+let M=[],timer,F={st:'all',country:'',league:'',team:''};
+const isFin=m=>/finished|after/i.test(m.status),isUp=m=>!m.live&&!isFin(m)&&!/postp|cancel|award/i.test(m.status);
+const stat=m=>m.live?`<span class=live>${m.status==='Half Time'?'HT':/^\d/.test(m.status)?esc(m.status)+"'":'LIVE'}</span>`:isFin(m)?'FT':esc(m.status&&!/^\d/.test(m.status)?m.status:m.time||'');
+const sbtn=m=>m.streamId&&!m.streamLocked?`<button class=btn data-w="${esc(m.streamId)}" data-id="${esc(m.id)}">${m.live?'WATCH LIVE':'WATCH'}</button>`:m.streamLocked?'<span class=no>🔒 STREAM LOCKED (plan)</span>':'<span class=no>STREAM UNAVAILABLE</span>';
+const card=(m,i=0)=>`<div class=card style="animation-delay:${Math.min(i,10)*30}ms" data-id="${esc(m.id)}"><div class=row><div class=team>${S.saver?'':img(m.hb)}<span>${esc(m.home)}</span></div><div class=sc>${m.live||isFin(m)?esc(m.hs)+' - '+esc(m.as):'vs'}</div><div class="team r">${S.saver?'':img(m.ab)}<span>${esc(m.away)}</span></div></div><div class=meta><span>${esc(m.league)} · ${stat(m)}</span>${sbtn(m)}</div></div>`;
+const grouped=ms=>{if(!ms.length)return'<div class=msg>No matches found.</div>';const g={};ms.forEach(m=>(g[m.country+' · '+m.league]??=[]).push(m));return Object.entries(g).map(([k,a])=>`<div class=lg>${esc(k)}</div>${a.map(card).join('')}`).join('')};
+const skel='<div class=sk></div>'.repeat(5);
+const apply=ms=>{const q=$('#q').value.trim().toLowerCase(),t=F.team.toLowerCase();return ms.filter(m=>(F.st==='all'||(F.st==='live'?m.live:F.st==='up'?isUp(m):F.st==='fin'?isFin(m):F.st==='stream'?m.streamId:true))&&(!F.country||m.country===F.country)&&(!F.league||m.league===F.league)&&(!t||(m.home+' '+m.away).toLowerCase().includes(t))&&(!q||[m.home,m.away,m.league,m.country].some(x=>String(x||'').toLowerCase().includes(q))))};
+const opts=(k,l)=>`<option value="">${l}</option>`+[...new Set(M.map(m=>m[k]).filter(Boolean))].sort().map(x=>`<option ${F[k]===x?'selected':''}>${esc(x)}</option>`).join('');
+const bar=()=>`<div class=fb><select id=fs><option value=all>All</option>${[['live','Live'],['up','Upcoming'],['fin','Finished'],['stream','With stream']].map(o=>`<option value=${o[0]} ${F.st===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><select id=fc>${opts('country','All countries')}</select><select id=fl>${opts('league','All leagues')}</select><input id=ft placeholder="Team…" value="${esc(F.team)}"></div><div id=list></div>`;
+const redraw=()=>{const l=$('#list');if(l)l.innerHTML=grouped(apply(M))};
+function wire(){$('#fs').onchange=e=>{F.st=e.target.value;redraw()};$('#fc').onchange=e=>{F.country=e.target.value;redraw()};$('#fl').onchange=e=>{F.league=e.target.value;redraw()};$('#ft').oninput=e=>{F.team=e.target.value;redraw()};redraw()}
+async function load(from,to,live){const d=await api(`/api/scoreboard?from=${from}&to=${to}${live?'&live=1':''}`);M=d.matches;return d}
+const err=e=>{v.innerHTML=`<div class=msg>⚠ ${esc(e.message)}<br><br><button class=btn onclick=route()>Retry</button></div>`};
+async function route(){clearInterval(timer);const p=(location.hash||'#home').slice(1);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+if(!$('#v .fb'))v.innerHTML=skel;
+try{
+if(p==='home'){const d=await load(today(),today(),0);const l=M.filter(m=>m.live),st=M.filter(m=>m.streamId&&!m.streamLocked),up=M.filter(isUp),fin=M.filter(isFin);
+v.innerHTML=`<div class=hero><h1>${l.length?`<span class=live>${l.length} live now</span>`:'No live matches'}</h1><p>${M.length} matches today · ${st.length} with streams</p></div>${d.streamApiError?`<div class=msg>⚠ Stream info unavailable: ${esc(d.streamApiError)}</div>`:''}<h2>Live</h2>${l.slice(0,6).map(card).join('')||'<div class=msg>None.</div>'}<h2>Streams available</h2>${st.slice(0,6).map(card).join('')||'<div class=msg>None.</div>'}<h2>Upcoming today</h2>${up.slice(0,8).map(card).join('')||'<div class=msg>None.</div>'}<h2>Finished today</h2>${fin.slice(0,8).map(card).join('')||'<div class=msg>None.</div>'}`;
+if(S.refresh>0)timer=setInterval(route,S.refresh*1000)}
+else if(['live','fixtures','results'].includes(p)){const dflt=p==='fixtures'?today(1):p==='results'?today(-1):today();
+const dt=$('#dt')?.value||dflt;if(!$('#dt')||$('#dt').dataset.p!==p){v.innerHTML=`<div class=row style="margin-bottom:8px"><input type=date id=dt data-p=${p} value="${dflt}" class="btn o" style="flex:1">${p!=='live'?`<button class="btn o" id=d0>Today</button><button class="btn o" id=d1>Tomorrow</button>`:''}</div><div id=body></div>`;F={st:p==='live'?'live':'all',country:'',league:'',team:''}}
+const cur=$('#dt').value;await load(cur,cur,0);$('#body').innerHTML=bar();wire();
+$('#dt').onchange=()=>route();if($('#d0')){$('#d0').onclick=()=>{$('#dt').value=today();route()};$('#d1').onclick=()=>{$('#dt').value=today(1);route()}}
+if(p==='live'&&S.refresh>0)timer=setInterval(async()=>{if(location.hash.slice(1)!=='live')return;await load($('#dt').value,$('#dt').value,0);redraw()},S.refresh*1000)}
+else if(p==='tv'){v.innerHTML=`<div class=chips><button class="btn o chip on" data-tv=inprogress>Live now</button><button class="btn o chip" data-tv=today>Today</button></div><div id=tvl>${skel}</div>`;tv('inprogress')}
+else if(p==='leagues'){const d=await api('/api/football/get_leagues');if(!Array.isArray(d))throw new Error('No leagues returned');
+v.innerHTML=`<div class=fb><select id=lc><option value="">All countries</option>${[...new Set(d.map(l=>l.country_name))].sort().map(c=>`<option>${esc(c)}</option>`).join('')}</select><input id=ln placeholder="League name…"></div><div id=ll></div>`;
+const dr=()=>{const c=$('#lc').value,n=$('#ln').value.toLowerCase()||$('#q').value.toLowerCase();$('#ll').innerHTML=d.filter(l=>(!c||l.country_name===c)&&(!n||l.league_name.toLowerCase().includes(n))).slice(0,100).map(l=>`<div class=card data-l="${esc(l.league_id)}" data-n="${esc(l.league_name)}"><div class=row>${img(l.league_logo)}<b style="flex:1">${esc(l.league_name)}</b><span class=no>${esc(l.country_name)}</span></div></div>`).join('')||'<div class=msg>No match.</div>'};$('#lc').onchange=dr;$('#ln').oninput=dr;dr()}
+else if(p==='settings')await settings()
+}catch(e){err(e)}}
+async function tv(mode){const el=$('#tvl');el.innerHTML=skel;try{const d=await api(mode==='today'?'/api/stream/matches?date='+today():'/api/stream/matches?status=inprogress');
+el.innerHTML=(d.matches.length?d.matches.map((m,i)=>`<div class=card style="animation-delay:${i*30}ms"><div class=row><div class=team>${img(m.hb)}<span>${esc(m.home)}</span></div><div class=sc>${m.status==='notstarted'?'vs':esc(m.hs)+' - '+esc(m.as)}</div><div class="team r">${img(m.ab)}<span>${esc(m.away)}</span></div></div><div class=meta><span>${esc(m.league)} · ${m.status==='inprogress'?'<span class=live>LIVE</span>':esc(m.statusText||m.status)}</span><button class=btn data-w="${esc(m.id)}">WATCH NOW</button></div></div>`).join(''):'<div class=msg>No playable streams right now.</div>')+(d.lockedMatches?`<p class=no style="text-align:center">${d.lockedMatches} more listed matches are locked on your SportSRC plan.</p>`:'')}catch(e){el.innerHTML=`<div class=msg>⚠ ${esc(e.message)}</div>`}}
+async function settings(){const s=await api('/api/status').catch(e=>({err:e.message}));
+const rows=s.err?esc(s.err):Object.entries(s.tests).map(([k,t])=>`<tr><td>${t.ok?'🟢':'🔴'}</td><td>${esc(k)}</td><td>${t.ok?esc(t.count):esc(t.error)}</td><td>${t.ms}ms</td></tr>`).join('');
+const ck=(id,l,x)=>`<label style="display:block;margin:8px 0"><input type=checkbox id=${id} ${x?'checked':''}> ${l}</label>`;
+v.innerHTML=`<h2>Settings</h2><div class=card style=cursor:default><label>Theme <select id=th><option>dark<option>light</select></label><br><br><label>Auto-refresh seconds (0 = off) <input id=rf type=number min=0 value="${S.refresh}" style="width:70px"></label>${ck('sv','Data saver (hide logos)',S.saver)}<b>Notifications</b> <span class=no>(work only while this page is open; no background push)</span>${ck('nt','Enable notifications',S.notify)}${ck('ng','Goals',S.ng)}${ck('nk','Kickoffs',S.nk)}${ck('nf','Full time',S.nf)}<button class=btn id=cc>Clear cache</button></div>
+<h2>API diagnostics</h2><div class=card style=cursor:default><table>${rows}</table><p class=no>Keys configured on server: ${s.keys?.apiFootball&&s.keys?.sportSrc?'both':'MISSING'} · Last errors — API-Football: ${esc(s.af?.err||'none')} · SportSRC: ${esc(s.ss?.err||'none')}</p><button class=btn onclick=route()>Re-run tests</button> <a class=btn href="/api-test.html" style="text-decoration:none;display:inline-block">Open full connection test page</a></div><h2>About</h2><div class=card style=cursor:default>ESPORTLIX · times shown in ${TZ}</div>`;
+$('#th').value=S.theme;$('#th').onchange=e=>{S.theme=e.target.value;document.documentElement.dataset.theme=S.theme;save()};$('#rf').onchange=e=>{S.refresh=+e.target.value||0;save();startPoll()};$('#sv').onchange=e=>{S.saver=e.target.checked;save()};
+for(const k of['ng','nk','nf'])$('#'+k).onchange=e=>{S[k]=e.target.checked;save()};
+$('#nt').onchange=async e=>{if(e.target.checked){if(!('Notification' in window)){alert('Notifications are not supported in this browser.');e.target.checked=false}else if(await Notification.requestPermission()!=='granted')e.target.checked=false}S.notify=e.target.checked;save();startPoll()};
+$('#cc').onclick=()=>{localStorage.removeItem('esx_n');alert('Cache cleared')}}
+// Notifications: polling while the tab is open. First sight of a match is a silent baseline; each transition fires once.
+let npoll;function startPoll(){clearInterval(npoll);if(S.notify)npoll=setInterval(poll,Math.max(30,S.refresh||60)*1000)}
+async function poll(){if(!S.notify||Notification.permission!=='granted')return;const seen=JSON.parse(localStorage.getItem('esx_n')||'{}');
+try{const d=await api(`/api/scoreboard?from=${today()}&to=${today()}`);for(const m of d.matches){const g=(+m.hs||0)+(+m.as||0),s=m.live?'live':isFin(m)?'fin':'ns',p=seen[m.id],t=`${m.home} ${m.hs||0}-${m.as||0} ${m.away}`;
+const n=(h,b,tag)=>new Notification('ESPORTLIX · '+h,{body:b,tag:m.id+tag});
+if(p){if(S.nk&&p.s==='ns'&&s==='live')n('Kick-off',`${m.home} vs ${m.away}`,'k');if(S.ng&&s!=='ns'&&g>p.g)n('GOAL ⚽',t,'g'+g);if(S.nf&&p.s!=='fin'&&s==='fin')n('Full time',t,'f')}
+seen[m.id]={s,g}}localStorage.setItem('esx_n',JSON.stringify(seen))}catch{}}
+const modal=h=>{$('#mi').innerHTML=h;$('#modal').style.display='block'},closeM=()=>{$('#modal').style.display='none';$('#mi').innerHTML='';clearInterval(window.pt)};window.closeM=closeM;
+async function watch(sid,id){const m=M.find(x=>x.id===id);let src=[],cur=0,ld;
+modal(`<div class=row><div style="flex:1"><b>${m?esc(m.home)+' vs '+esc(m.away):'Live stream'}</b><div id=hs class=sc style="text-align:left;font-size:22px">${m&&(m.live||isFin(m))?esc(m.hs)+' - '+esc(m.as):''}</div></div><button class="btn o" onclick="closeM()">✕ Close</button></div><div id=pl class=msg>Loading stream…</div>`);
+if(m&&m.live)window.pt=setInterval(async()=>{try{const r=await api('/api/football/get_events?match_id='+m.id+'&from='+m.date+'&to='+m.date);if(r[0]&&$('#hs'))$('#hs').textContent=r[0].match_hometeam_score+' - '+r[0].match_awayteam_score}catch{}},30000);
+const play=i=>{cur=i;clearTimeout(ld);$('#pl').className='';$('#pl').innerHTML=`<div class=chips>${src.map((s,j)=>`<button class="btn o chip ${j===i?'on':''}" data-s="${j}">${esc(s.name)}</button>`).join('')}</div><div class=frame><iframe id=if src="${esc(src[i].embedUrl)}" allowfullscreen allow="fullscreen"></iframe><div class=ld id=ldr>Loading player…</div></div><div class=row style="margin-top:8px;flex-wrap:wrap"><button class=btn id=fsb>⛶ Fullscreen</button><button class="btn o" id=rt>↻ Retry (new link)</button>${src.length>1?'<button class="btn o" id=nx>Next source →</button>':''}</div><p class=no id=hint>Links expire if not opened within 5 minutes; Retry fetches a fresh one.</p>`;
+$('#if').onload=()=>{$('#ldr')?.remove();clearTimeout(ld)};ld=setTimeout(()=>{if($('#ldr'))$('#hint').innerHTML='⚠ The player is slow or blocked. Try Retry or another source.'},15000);
+$('#fsb').onclick=()=>{const f=$('#if'),fn=f.requestFullscreen||f.webkitRequestFullscreen;fn?fn.call(f):$('#hint').textContent='This browser cannot fullscreen the page. Use the fullscreen button inside the video player.'};$('#rt').onclick=()=>fetchSrc(cur);if($('#nx'))$('#nx').onclick=()=>play((cur+1)%src.length);$('#pl').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>play(+b.dataset.s))};
+async function fetchSrc(keep=0){$('#pl').className='msg';$('#pl').innerHTML='Loading stream…';try{const d=await api('/api/stream/detail?id='+encodeURIComponent(sid));src=d.sources;
+if(d.locked)return $('#pl').innerHTML='🔒 SportSRC lists this match, but your plan does not include its play link (locked league).';
+if(!src.length)return $('#pl').innerHTML='No playable stream is available for this match right now.<br><br><button class=btn id=rt2>Retry</button>',$('#rt2').onclick=()=>fetchSrc();
+play(Math.min(keep,src.length-1))}catch(e){$('#pl').innerHTML=`⚠ ${esc(e.message)}<br><br><button class=btn id=rt2>Retry</button>`;$('#rt2').onclick=()=>fetchSrc()}}
+fetchSrc()}
+const tm=t=>parseInt(t)||0;
+async function detail(id){const m=M.find(x=>x.id===id);if(!m)return;modal('<div class=msg>Loading…</div>');
+let e={};try{const r=await api(`/api/football/get_events?match_id=${encodeURIComponent(id)}&from=${m.date}&to=${m.date}`);e=Array.isArray(r)?r[0]||{}:{}}catch(x){e={_err:x.message}}
+const tl=[];(e.goalscorer||[]).forEach(g=>{const h=!!g.home_scorer;tl.push({t:g.time,h,x:`⚽ ${esc(g.home_scorer||g.away_scorer)}${(g.home_assist||g.away_assist)?` <span class=no>(${esc(g.home_assist||g.away_assist)})</span>`:''} <b>${esc(g.score)}</b>`})});
+(e.cards||[]).forEach(c=>{const h=!!c.home_fault;tl.push({t:c.time,h,x:`${/red/i.test(c.card)?'🟥':'🟨'} ${esc(c.home_fault||c.away_fault)}`})});
+for(const side of['home','away'])(e.substitutions?.[side]||[]).forEach(s=>{const [o,i]=String(s.substitution).split('|').map(x=>x.trim());tl.push({t:s.time,h:side==='home',x:`🔁 ${esc(i)} <span class=no>for ${esc(o)}</span>`})});
+tl.sort((a,b)=>tm(a.t)-tm(b.t));
+const lu=s=>{const L=e.lineup?.[s];if(!L||!L.starting_lineups?.length)return'';return`<div><b>${esc(s==='home'?m.home:m.away)}</b> <span class=no>${esc(e['match_'+s+'team_system']||'')}</span>${L.starting_lineups.map(p=>`<div>${esc(p.lineup_number)} · ${esc(p.lineup_player)}</div>`).join('')}${L.substitutes?.length?`<div class=no>Substitutes</div>${L.substitutes.map(p=>`<div>${esc(p.lineup_number)} · ${esc(p.lineup_player)}</div>`).join('')}`:''}${L.coach?.[0]?.lineup_player?`<div class=no>Coach: ${esc(L.coach[0].lineup_player)}</div>`:''}</div>`};
+const lh=lu('home')+lu('away'),st=(e.statistics||[]).map(s=>`<tr><td>${esc(s.home)}</td><td style="text-align:center">${esc(s.type)}</td><td>${esc(s.away)}</td></tr>`).join('');
+modal(`<div class=row><b style="flex:1">${esc(m.league)} ${e.match_round?'· R'+esc(e.match_round):''}</b><button class="btn o" onclick="closeM()">✕</button></div><div class=row style="margin:16px 0"><div class=team>${img(m.hb)}<span>${esc(m.home)}</span></div><div class=sc style="font-size:28px">${m.live||isFin(m)?esc(e.match_hometeam_score??m.hs)+' - '+esc(e.match_awayteam_score??m.as):'vs'}</div><div class="team r">${img(m.ab)}<span>${esc(m.away)}</span></div></div>
+<p class=no>${stat(m)} · ${esc(m.date)} ${esc(m.time)} (${TZ}) ${e.match_stadium?'· '+esc(e.match_stadium):''} ${e.match_referee?'· Ref: '+esc(e.match_referee):''}</p><div style="margin:10px 0">${sbtn(m)}</div>${e._err?`<p class=no>⚠ ${esc(e._err)}</p>`:''}
+${tl.length?`<h2>Timeline</h2><div class=tl>${tl.map(i=>i.h?`<div>${i.x}</div><div class=t>${esc(i.t)}'</div><div></div>`:`<div></div><div class=t>${esc(i.t)}'</div><div class=rr>${i.x}</div>`).join('')}</div>`:''}
+${lh?`<h2>Lineups</h2><div class=two>${lh}</div>`:''}${st?`<h2>Statistics</h2><table>${st}</table>`:''}
+${!tl.length&&!lh&&!st?'<p class=no>No timeline, lineups or statistics returned for this match.</p>':''}
+<h2>Head to head</h2><div id=h2h><button class="btn o" id=hb>Load head-to-head</button></div>`);
+$('#hb').onclick=async()=>{$('#h2h').innerHTML='Loading…';try{const d=await api(`/api/football/get_H2H?firstTeamId=${m.hid}&secondTeamId=${m.aid}`),a=(d.firstTeam_VS_secondTeam||[]).filter(x=>x.match_hometeam_score!==''&&x.match_awayteam_score!=='');
+if(!a.length)return $('#h2h').innerHTML='<p class=no>No head-to-head data returned.</p>';let w=0,dr=0,l=0;a.forEach(x=>{const h=+x.match_hometeam_score,y=+x.match_awayteam_score,mine=x.match_hometeam_id===m.hid?h-y:y-h;mine>0?w++:mine<0?l++:dr++});
+$('#h2h').innerHTML=`<p><b>${esc(m.home)}</b> ${w}W · ${dr}D · ${l}L <span class=no>(last ${a.length} meetings returned)</span></p><table>${a.slice(0,10).map(x=>`<tr><td>${esc(x.match_date)}</td><td>${esc(x.match_hometeam_name)} ${esc(x.match_hometeam_score)}-${esc(x.match_awayteam_score)} ${esc(x.match_awayteam_name)}</td></tr>`).join('')}</table>`}catch(x){$('#h2h').innerHTML=`<p class=no>⚠ ${esc(x.message)}</p>`}}}
+async function standings(id,name){modal('<div class=msg>Loading…</div>');try{const d=await api('/api/football/get_standings?league_id='+encodeURIComponent(id));
+modal(`<div class=row><b style="flex:1">${esc(name)}</b><button class="btn o" onclick="closeM()">✕</button></div>`+(Array.isArray(d)&&d.length?`<div style="overflow:auto"><table><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr>${d.map(t=>`<tr><td>${esc(t.overall_league_position)}</td><td>${img(t.team_badge)} ${esc(t.team_name)}</td><td>${esc(t.overall_league_payed)}</td><td>${esc(t.overall_league_W)}</td><td>${esc(t.overall_league_D)}</td><td>${esc(t.overall_league_L)}</td><td>${esc(t.overall_league_GF)}</td><td>${esc(t.overall_league_GA)}</td><td>${(+t.overall_league_GF)-(+t.overall_league_GA)}</td><td><b>${esc(t.overall_league_PTS)}</b></td></tr>`).join('')}</table></div>`:'<div class=msg>No standings returned for this competition.</div>'))}catch(e){modal(`<div class=msg>⚠ ${esc(e.message)}</div><button class="btn o" onclick="closeM()">Close</button>`)}}
+document.addEventListener('click',e=>{const t=e.target;
+if(t.dataset.w){e.stopPropagation();return watch(t.dataset.w,t.dataset.id)}
+if(t.dataset.tv){document.querySelectorAll('[data-tv]').forEach(b=>b.classList.toggle('on',b===t));return tv(t.dataset.tv)}
+const c=t.closest('.card[data-id]');if(c)return detail(c.dataset.id);const l=t.closest('.card[data-l]');if(l)standings(l.dataset.l,l.dataset.n)});
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+$('#q').oninput=()=>{if($('#list'))redraw();else if($('#ln'))$('#ln').oninput()};
+addEventListener('hashchange',()=>{$('#v .fb')&&(v.innerHTML='');route()});startPoll();route();
+</script></body></html>
